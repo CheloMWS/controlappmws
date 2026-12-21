@@ -146,17 +146,23 @@ export default function NuevaNecesidadPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0B0F19] text-gray-400 flex items-center justify-center font-mono text-xs">
+      <div className="min-h-screen bg-[#0B0F19] text-gray-400 flex items-center justify-center p-4 font-mono text-xs text-center">
         Sincronizando empresas autorizadas...
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0F19] text-gray-100 p-6 flex items-center justify-center">
-      <div className="max-w-md w-full bg-[#111827] rounded-2xl border border-gray-800/80 p-8 shadow-2xl">
-        <Link href="/protected" className="text-xs text-indigo-400 hover:underline">← Volver al Panel</Link>
-        <h1 className="text-2xl font-bold mt-3 mb-6 bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+    <div className="min-h-screen bg-[#0B0F19] text-gray-100 p-4 sm:p-6 flex items-start sm:items-center justify-center">
+      <div className="max-w-md w-full bg-[#111827] rounded-2xl border border-gray-800/80 p-5 sm:p-8 mt-2 sm:mt-0 shadow-2xl">
+        <Link 
+          href="/protected" 
+          className="inline-flex items-center text-xs font-medium text-indigo-400 hover:text-indigo-300 bg-indigo-950/40 border border-indigo-900/50 px-3 py-1.5 rounded-lg transition-colors"
+        >
+          ← Volver al Panel
+        </Link>
+        
+        <h1 className="text-xl sm:text-2xl font-bold mt-4 mb-5 sm:mb-6 bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
           Reportar Nueva Necesidad
         </h1>
 
@@ -166,16 +172,18 @@ export default function NuevaNecesidadPage() {
           </div>
         )}
         
-        <form onSubmit={handleEnviarRequerimiento} className="space-y-5">
+        <form onSubmit={handleEnviarRequerimiento} className="space-y-4 sm:space-y-5">
           <div>
-            <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Cliente / Empresa</label>
+            <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+              Cliente / Empresa
+            </label>
             <select 
               name="client_id"
               value={clientId}
               onChange={(e) => setClientId(e.target.value)}
               required 
               disabled={isPending || clientes.length === 0}
-              className="w-full p-3 border rounded-xl bg-[#1F2937] border-gray-800 text-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer disabled:opacity-50"
+              className="w-full p-3 border rounded-xl bg-[#1F2937] border-gray-800 text-gray-200 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer disabled:opacity-50"
             >
               <option value="">
                 {clientes.length === 0 ? 'No tienes empresas asignadas' : 'Selecciona un cliente'}
@@ -187,7 +195,9 @@ export default function NuevaNecesidadPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Descripción de la necesidad</label>
+            <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+              Descripción de la necesidad
+            </label>
             <textarea
               name="description"
               value={description}
@@ -196,25 +206,29 @@ export default function NuevaNecesidadPage() {
               rows={4}
               disabled={isPending}
               placeholder="Describe detalladamente qué se necesita..."
-              className="w-full p-3 border rounded-xl bg-[#1F2937] border-gray-800 text-gray-200 text-sm placeholder-gray-500 focus:outline-none"
+              className="w-full p-3 border rounded-xl bg-[#1F2937] border-gray-800 text-gray-200 text-base sm:text-sm placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Adjuntar Imagen</label>
-            <input
-              type="file"
-              name="image"
-              accept="image/*"
-              disabled={isPending}
-              className="w-full text-xs text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-950 file:text-indigo-400 cursor-pointer"
-            />
+            <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+              Adjuntar Imagen
+            </label>
+            <div className="bg-[#1F2937]/50 border border-dashed border-gray-700 rounded-xl p-3">
+              <input
+                type="file"
+                name="image"
+                accept="image/*"
+                disabled={isPending}
+                className="w-full text-xs text-gray-400 file:mr-3 sm:file:mr-4 file:py-2 file:px-3 sm:file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-950 file:text-indigo-400 hover:file:bg-indigo-900/60 cursor-pointer"
+              />
+            </div>
           </div>
 
           <button 
             type="submit" 
             disabled={isPending || clientes.length === 0}
-            className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:bg-gray-700 disabled:cursor-not-allowed text-white font-semibold py-3 px-4 rounded-xl text-sm mt-2 transition-all"
+            className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:bg-gray-700 disabled:cursor-not-allowed text-white font-semibold py-3.5 sm:py-3 px-4 rounded-xl text-sm mt-2 transition-all active:scale-[0.98] shadow-lg shadow-indigo-600/20"
           >
             {isPending ? 'Enviando requerimiento...' : 'Enviar Requerimiento'}
           </button>
